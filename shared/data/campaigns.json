@@ -1,0 +1,252 @@
+[
+    {
+        "id": "green-weekend",
+        "title": "A greener city starts with us",
+        "cause": "Environment",
+        "location": "Delhi",
+        "venue": "Lodhi Garden, Gate 2",
+        "date": "2026-12-05",
+        "time": "8:00 AM – 12:00 PM",
+        "hours": 4,
+        "mode": "In person",
+        "spots": 18,
+        "joined": 42,
+        "skills": [
+            "Gardening",
+            "Teamwork"
+        ],
+        "color": "green",
+        "description": "Spend a morning planting native saplings and caring for the green spaces that bring our neighbourhood together. Every tree is a little promise to the future.",
+        "tasks": [
+            "Prepare planting beds with the team",
+            "Plant and label native saplings",
+            "Water new plants and record the planting locations"
+        ],
+        "impact": "Help plant 200 native trees"
+    },
+    {
+        "id": "learning-circle",
+        "title": "Open a book. Open a world.",
+        "cause": "Education",
+        "location": "Mumbai",
+        "venue": "Udaan Learning Centre, Bandra",
+        "date": "2026-12-06",
+        "time": "10:00 AM – 1:00 PM",
+        "hours": 3,
+        "mode": "In person",
+        "spots": 12,
+        "joined": 28,
+        "skills": [
+            "Teaching",
+            "Communication"
+        ],
+        "color": "peach",
+        "description": "Help young learners discover the joy of reading through stories, games and one-to-one support. Bring your patience, curiosity and a favourite story.",
+        "tasks": [
+            "Welcome learners and lead an icebreaker",
+            "Support a small-group reading session",
+            "Share learning notes with the coordinator"
+        ],
+        "impact": "Support 60 young readers"
+    },
+    {
+        "id": "community-kitchen",
+        "title": "A warm meal. A warmer community.",
+        "cause": "Hunger relief",
+        "location": "Bengaluru",
+        "venue": "Seva Community Kitchen, Indiranagar",
+        "date": "2026-12-12",
+        "time": "9:00 AM – 1:00 PM",
+        "hours": 4,
+        "mode": "In person",
+        "spots": 8,
+        "joined": 32,
+        "skills": [
+            "Cooking",
+            "Teamwork"
+        ],
+        "color": "gold",
+        "description": "Join our community kitchen to prepare, pack and distribute nourishing meals with care. No professional cooking experience is needed.",
+        "tasks": [
+            "Help prepare fresh ingredients",
+            "Pack meals with the kitchen team",
+            "Assist with the neighbourhood distribution"
+        ],
+        "impact": "Prepare 300 nourishing meals"
+    },
+    {
+        "id": "digital-bridges",
+        "title": "Make digital skills belong to everyone",
+        "cause": "Education",
+        "location": "Remote",
+        "venue": "Online volunteer room (demo)",
+        "date": "2026-12-13",
+        "time": "3:00 PM – 5:00 PM",
+        "hours": 2,
+        "mode": "Remote",
+        "spots": 20,
+        "joined": 16,
+        "skills": [
+            "Technology",
+            "Teaching"
+        ],
+        "color": "purple",
+        "description": "Guide first-time technology users through safe, simple digital skills. Help participants build confidence with email, online forms and everyday tools.",
+        "tasks": [
+            "Review the beginner lesson guide",
+            "Mentor learners in an online session",
+            "Write a short progress note"
+        ],
+        "impact": "Mentor 40 digital beginners"
+    },
+    {
+        "id": "wellness-walk",
+        "title": "Small steps toward healthier lives",
+        "cause": "Health & wellbeing",
+        "location": "Delhi",
+        "venue": "Nehru Park, Community Pavilion",
+        "date": "2026-12-19",
+        "time": "7:00 AM – 10:00 AM",
+        "hours": 3,
+        "mode": "In person",
+        "spots": 15,
+        "joined": 25,
+        "skills": [
+            "Communication",
+            "Teamwork"
+        ],
+        "color": "blue",
+        "description": "Support an inclusive community wellness morning with a gentle walk, hydration stations and friendly conversation. Help every neighbour feel welcome.",
+        "tasks": [
+            "Set up welcome and water stations",
+            "Guide participants along the walking route",
+            "Help the team pack down the venue"
+        ],
+        "impact": "Welcome 100 community members"
+    },
+    {
+        "id": "design-for-good",
+        "title": "Put your creativity to a good cause",
+        "cause": "Community development",
+        "location": "Remote",
+        "venue": "Online creative studio (demo)",
+        "date": "2026-12-20",
+        "time": "2:00 PM – 5:00 PM",
+        "hours": 3,
+        "mode": "Remote",
+        "spots": 10,
+        "joined": 14,
+        "skills": [
+            "Design",
+            "Communication"
+        ],
+        "color": "pink",
+        "description": "Create accessible posters and social graphics for local community initiatives. Work with other creatives and turn a good idea into a clear message.",
+        "tasks": [
+            "Choose a campaign brief",
+            "Create an accessible poster draft",
+            "Share the finished design with the team"
+        ],
+        "impact": "Create resources for 5 local NGOs"
+    },
+    {
+        "id": "lake-restoration",
+        "title": "Restore urban lake banks together",
+        "cause": "Environment",
+        "location": "Bengaluru",
+        "venue": "Agara Lake, HSR Layout",
+        "date": "2026-12-22",
+        "time": "7:30 AM – 11:00 AM",
+        "hours": 3.5,
+        "mode": "In person",
+        "spots": 16,
+        "joined": 29,
+        "skills": [
+            "Gardening",
+            "Teamwork"
+        ],
+        "color": "green",
+        "description": "Join neighbours along the shoreline to clear invasive weeds, mulch young saplings and plant native lakeside reeds that keep urban wetlands thriving.",
+        "tasks": [
+            "Clear invasive weeds along the marked bank",
+            "Mulch and water young shoreline saplings",
+            "Plant native wetland reeds with the ecology lead"
+        ],
+        "impact": "Restore 400 metres of lakeside habitat"
+    },
+    {
+        "id": "zero-waste-pantry",
+        "title": "Sort, pack and share surplus harvest",
+        "cause": "Hunger relief",
+        "location": "Mumbai",
+        "venue": "Dadar Community Hall",
+        "date": "2026-12-26",
+        "time": "9:30 AM – 1:00 PM",
+        "hours": 3.5,
+        "mode": "In person",
+        "spots": 14,
+        "joined": 22,
+        "skills": [
+            "Cooking",
+            "Communication"
+        ],
+        "color": "gold",
+        "description": "Rescue fresh surplus produce from local markets, sort wholesome family nutrition kits and welcome neighbours picking up weekend food parcels.",
+        "tasks": [
+            "Inspect and sort fresh donated produce",
+            "Pack balanced dry-ration and produce kits",
+            "Coordinate friendly neighbourhood pickup desks"
+        ],
+        "impact": "Distribute 180 family nutrition kits"
+    },
+    {
+        "id": "senior-health-camp",
+        "title": "Friendly hands at the neighbourhood health camp",
+        "cause": "Health & wellbeing",
+        "location": "Pune",
+        "venue": "Kothrud Civic Centre",
+        "date": "2026-12-27",
+        "time": "8:30 AM – 12:30 PM",
+        "hours": 4,
+        "mode": "In person",
+        "spots": 12,
+        "joined": 19,
+        "skills": [
+            "Communication",
+            "Teamwork"
+        ],
+        "color": "blue",
+        "description": "Help senior residents navigate a free morning health screening smoothly—from warm welcomes and registration slips to hydration and checkup stations.",
+        "tasks": [
+            "Greet senior visitors and assist with registration",
+            "Guide attendees between screening stations",
+            "Manage the water and rest lounge"
+        ],
+        "impact": "Support 150 senior health screenings"
+    },
+    {
+        "id": "civic-tech-map",
+        "title": "Map accessible public spaces for everyone",
+        "cause": "Community development",
+        "location": "Remote",
+        "venue": "Online mapping room (demo)",
+        "date": "2026-12-29",
+        "time": "4:00 PM – 6:30 PM",
+        "hours": 2.5,
+        "mode": "Remote",
+        "spots": 24,
+        "joined": 18,
+        "skills": [
+            "Technology",
+            "Design"
+        ],
+        "color": "purple",
+        "description": "Contribute to an open community accessibility map by verifying wheelchair ramps, tactile paths and public transit stops across neighbourhoods.",
+        "tasks": [
+            "Review assigned neighbourhood street segments",
+            "Tag verified ramps, crossings and transit stops",
+            "Publish a summary note for local civic groups"
+        ],
+        "impact": "Map 120 accessible public landmarks"
+    }
+]
