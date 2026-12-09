@@ -16,3 +16,19 @@ export function recommendation(campaign, profile, views = {}) {
 }
 export function validHours(value, max) { return Number.isFinite(Number(value)) && Number(value) > 0 && Number(value) <= max; }
 export function dateLabel(value) { return new Date(value + 'T12:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }); }
+export const defaultSiteContent = {
+  heroEyebrow: 'GOOD PEOPLE. GREAT POSSIBILITIES.',
+  heroTitle: 'Small actions.',
+  heroHighlight: 'Lasting change.',
+  heroSubtitle: 'Find a cause close to your heart. Meet people who care. Together, let’s build a kinder, stronger community.',
+  heroNoteTitle: 'Growing good, together.',
+  heroNoteSubtitle: 'One community. Countless possibilities.',
+  storyEyebrow: 'OUR STORY',
+  storyTitle: 'We believe everyone has something to give.',
+  storyBody: 'Community Connect is a demo nonprofit initiative bringing volunteers and neighbourhood causes together. From a child’s first storybook to a city’s next green space, we make room for everyday people to create extraordinary change.',
+  bannerEyebrow: 'YOUR COMMUNITY IS CALLING',
+  bannerTitle: 'Be part of something good.',
+  bannerSubtitle: 'You don’t have to change the world in a day. Just start here.',
+  footerTagline: 'A little of your time. A world of difference.',
+  footerNote: 'Made for a better tomorrow',
+};

@@ -6,12 +6,12 @@ import mongoose from 'mongoose';
 import { randomBytes, scrypt, timingSafeEqual, createHash, randomUUID } from 'node:crypto';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { User, Session, Campaign } from './models/index.js';
-import { causes, skills, availability, recommendation } from '../shared/logic.js';
+import { User, Session, Campaign, SiteContent } from './models/index.js';
+import { causes, skills, availability, recommendation, defaultSiteContent } from '../shared/logic.js';
 const deriveKey = promisify(scrypt);
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 const hash = token => createHash('sha256').update(token).digest('hex');
-const snapshot = u => ({ account: { email: u.email }, profile: u.profile, applications: u.applications, logs: u.logs, views: u.views });
+const snapshot = u => ({ account: { email: u.email, role: u.role || 'volunteer' }, profile: u.profile, applications: u.applications, logs: u.logs, views: u.views });
 const text = (v, max, required = true) => { if (typeof v !== 'string' || v.length > max || (required && !v.trim())) fail(400, 'Invalid or missing text field.'); return v.trim(); };
 function credentials(body) {
  const email = text(body.email, 120).toLowerCase();
@@ -93,6 +93,10 @@ export function createApp({ origin = 'http://localhost:5173', production = false
   return { totalVolunteers, popularSkills, topCauses, topViewed, participation: { campaignsJoined, totalHours, inPerson, remote } };
  }
  app.get('/api/insights/community', async (req, res) => res.json(await communityInsights(await listCampaigns())));
+ app.get('/api/content', async (req, res) => {
+  const doc = await SiteContent.findById('main').lean();
+  res.json({ ...defaultSiteContent, ...(doc?.data || {}) });
+ });
  app.use('/api', async (req, res, next) => {
   const session = req.cookies.cc_session && await Session.findOne({ tokenHash: hash(req.cookies.cc_session), expiresAt: { $gt: new Date() } });
   if (!session) fail(401, 'Please sign in to continue.');
@@ -147,6 +151,63 @@ export function createApp({ origin = 'http://localhost:5173', production = false
  app.get('/api/insights', async (req, res) => {
   const campaigns = await listCampaigns(), u = req.user;
   res.json({ recommendations: campaigns.map(c => ({ ...c, ...recommendation(c, u.profile, u.views) })).sort((a, b) => b.score - a.score), totalHours: u.logs.reduce((sum, l) => sum + l.hours, 0), campaignsJoined: u.applications.length, attendance: u.applications.filter(a => a.attended).length, community: await communityInsights(campaigns) });
+ });
+ const requireAdmin = (req, res, next) => { if (req.user?.role !== 'admin') fail(403, 'Admin access required.'); next(); };
+ const colorMap = { Environment: 'green', Education: 'peach', 'Hunger relief': 'gold', 'Health & wellbeing': 'blue', 'Community development': 'pink' };
+ function validateCampaignBody(body, existingId) {
+  const title = text(body.title, 120);
+  const cause = text(body.cause, 60);
+  if (!causes.includes(cause)) fail(400, 'Choose a valid cause.');
+  const location = text(body.location, 80);
+  const venue = text(body.venue, 120);
+  const date = text(body.date, 20);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(400, 'Use YYYY-MM-DD date format.');
+  const time = text(body.time, 60);
+  const hours = Number(body.hours);
+  if (!Number.isFinite(hours) || hours <= 0 || hours > 24) fail(400, 'Hours must be between 0.25 and 24.');
+  const mode = body.mode === 'Remote' ? 'Remote' : 'In person';
+  const spots = Number(body.spots);
+  if (!Number.isInteger(spots) || spots < 0 || spots > 1000) fail(400, 'Spots must be a whole number.');
+  const description = text(body.description, 1000);
+  const impact = text(body.impact, 160);
+  const campaignSkills = Array.isArray(body.skills) ? body.skills.filter(s => skills.includes(s)) : [];
+  if (!campaignSkills.length) fail(400, 'Select at least one skill.');
+  const tasks = Array.isArray(body.tasks) ? body.tasks.map(t => String(t || '').trim()).filter(Boolean).slice(0, 6) : [];
+  if (!tasks.length) fail(400, 'Provide at least one task.');
+  const id = existingId || text(body.id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), 60);
+  if (!/^[a-z0-9-]+$/.test(id)) fail(400, 'Campaign ID must use lowercase letters, numbers, and hyphens.');
+  return { id, title, cause, location, venue, date, time, hours, mode, spots, joined: Number(body.joined) || 0, skills: [...new Set(campaignSkills)], color: body.color || colorMap[cause] || 'green', description, tasks, impact };
+ }
+ app.put('/api/admin/content', requireAdmin, async (req, res) => {
+  const next = {};
+  for (const [k, def] of Object.entries(defaultSiteContent)) {
+   const val = req.body?.[k];
+   next[k] = typeof val === 'string' && val.trim() ? text(val, 1000) : def;
+  }
+  await SiteContent.findByIdAndUpdate('main', { data: next }, { upsert: true });
+  res.json(next);
+ });
+ app.post('/api/admin/campaigns', requireAdmin, async (req, res) => {
+  const data = validateCampaignBody(req.body);
+  if (await Campaign.findById(data.id)) fail(409, 'A campaign with this ID already exists.');
+  await Campaign.create({ _id: data.id, data, remaining: data.spots, registrations: 0 });
+  res.status(201).json(await listCampaigns());
+ });
+ app.put('/api/admin/campaigns/:id', requireAdmin, async (req, res) => {
+  const c = await Campaign.findById(req.params.id);
+  if (!c) fail(404, 'Campaign not found.');
+  const data = validateCampaignBody(req.body, c._id);
+  data.joined = c.data.joined || 0;
+  c.data = data;
+  c.remaining = data.spots;
+  c.markModified('data');
+  await c.save();
+  res.json(await listCampaigns());
+ });
+ app.delete('/api/admin/campaigns/:id', requireAdmin, async (req, res) => {
+  const deleted = await Campaign.findByIdAndDelete(req.params.id);
+  if (!deleted) fail(404, 'Campaign not found.');
+  res.json(await listCampaigns());
  });
  app.use('/api', (req, res) => res.status(404).json({ error: 'API route not found.' }));
  if (serveStatic) app.use(express.static(fileURLToPath(new URL('../dist', import.meta.url))));

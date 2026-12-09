@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { randomBytes, scryptSync } from 'node:crypto';
-import { Campaign, User, Session, AuthLimit } from '../models/index.js';
+import { Campaign, User, Session, AuthLimit, SiteContent } from '../models/index.js';
+import { defaultSiteContent } from '../../shared/logic.js';
 
 function hashPassword(password) {
   const salt = randomBytes(16).toString('hex');
@@ -111,7 +112,7 @@ const seedVolunteers = [
 
 export async function seed() {
   const campaigns = JSON.parse(readFileSync(new URL('../../shared/data/campaigns.json', import.meta.url)));
-  await Promise.all([User.init(), Session.init(), Campaign.init(), AuthLimit.init()]);
+  await Promise.all([User.init(), Session.init(), Campaign.init(), AuthLimit.init(), SiteContent.init()]);
   for (const c of campaigns) {
     try {
       await Campaign.updateOne({ _id: c.id }, { $setOnInsert: { data: c, remaining: c.spots, registrations: 0 } }, { upsert: true });
@@ -124,11 +125,43 @@ export async function seed() {
     try {
       await User.updateOne(
         { email: v.email },
-        { $setOnInsert: { email: v.email, passwordHash, profile: v.profile, views: v.views, applications: v.applications, logs: v.logs } },
+        { $setOnInsert: { email: v.email, passwordHash, role: 'volunteer', profile: v.profile, views: v.views, applications: v.applications, logs: v.logs } },
         { upsert: true }
       );
     } catch (error) {
       if (error.code !== 11000) throw error;
     }
+  }
+  try {
+    await User.updateOne(
+      { email: 'admin@community.org' },
+      {
+        $setOnInsert: {
+          email: 'admin@community.org',
+          passwordHash: hashPassword('admin123456'),
+          role: 'admin',
+          profile: {
+            name: 'Pavitra Sharma',
+            email: 'admin@community.org',
+            city: 'Delhi',
+            bio: 'Platform administrator for Community Connect.',
+            interests: ['Community development', 'Environment'],
+            skills: ['Teamwork', 'Communication'],
+            availability: ['Flexible'],
+          },
+          views: {},
+          applications: [],
+          logs: [],
+        },
+      },
+      { upsert: true }
+    );
+  } catch (error) {
+    if (error.code !== 11000) throw error;
+  }
+  try {
+    await SiteContent.updateOne({ _id: 'main' }, { $setOnInsert: { data: defaultSiteContent } }, { upsert: true });
+  } catch (error) {
+    if (error.code !== 11000) throw error;
   }
 }
